@@ -1,0 +1,1785 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÔN TẬP CUỐI KỲ I - TIN HỌC 6</title>
+    <!-- Favicon cục bộ từ thư mục gốc -->
+    <link id="dynamic-favicon" rel="icon" href="./icon.ico">
+    <link id="dynamic-shortcut-icon" rel="shortcut icon" href="./icon.ico">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Be Vietnam Pro & JetBrains Mono -->
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #eff6ff; /* Nền xanh dương nhạt (blue-50) dịu mắt */
+            color: #1e3a8a;
+            scroll-behavior: smooth;
+        }
+        .code-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #dbeafe;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #60a5fa;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b82f6;
+        }
+        .tab-active {
+            border-bottom: 3px solid #2563eb;
+            color: #1d4ed8;
+            font-weight: 700;
+            background-color: #eff6ff;
+        }
+        .code-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e0f2fe;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #38bdf8;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0284c7;
+        }
+        .tab-active {
+            border-bottom: 3px solid #0891b2;
+            color: #0e7490;
+            font-weight: 700;
+            background-color: #ecfeff;
+        }
+        .fade-in {
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Click Ripple & Sparkle Effect (Cyan / Sky Blue Theme) */
+        .click-ripple {
+            position: fixed;
+            pointer-events: none;
+            border-radius: 50%;
+            transform: translate(-50%, -50%) scale(0);
+            animation: rippleExpand 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            z-index: 9999;
+        }
+        @keyframes rippleExpand {
+            0% {
+                width: 10px;
+                height: 10px;
+                opacity: 0.75;
+                transform: translate(-50%, -50%) scale(0.4);
+                box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.5);
+            }
+            100% {
+                width: 68px;
+                height: 68px;
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(1.2);
+                box-shadow: 0 0 14px 4px rgba(59, 130, 246, 0);
+            }
+        }
+        .click-dot {
+            position: fixed;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            animation: dotBurst 0.5s ease-out forwards;
+        }
+        @keyframes dotBurst {
+            0% {
+                opacity: 0.95;
+                transform: translate(-50%, -50%) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(0.2);
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation Header (Soft Sky Blue / Light Blue Theme) -->
+    <header class="bg-gradient-to-r from-sky-700 via-blue-600 to-sky-600 text-white shadow-lg sticky top-0 z-40 border-b-2 border-sky-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-4">
+            <div class="flex items-center space-x-3.5">
+                <div id="brandLogoContainer" class="bg-gradient-to-br from-sky-200 to-blue-300 p-2.5 rounded-xl shadow-md border border-white/60 flex items-center justify-center">
+                    <i data-lucide="monitor-smartphone" class="w-7 h-7 text-blue-950 stroke-[2.3]"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-extrabold uppercase tracking-wider bg-sky-100 text-blue-900 px-2.5 py-0.5 rounded-full shadow-sm">
+                            TRƯỜNG THCS THÀNH ĐÔNG
+                        </span>
+                        <span class="text-xs font-medium text-sky-100 hidden sm:inline">Lớp 6 • Năm học 2026 - 2027</span>
+                    </div>
+                    <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white mt-0.5">
+                        ÔN TẬP CUỐI KỲ I - MÔN TIN HỌC 6
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Role Switcher & Sound Toggle -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="btnSoundToggle" onclick="toggleSound()" title="Bật/Tắt âm thanh phản hồi"
+                    class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/15 hover:bg-white/25 border border-sky-200/40 text-xs sm:text-sm text-white transition cursor-pointer shadow-sm">
+                    <i data-lucide="volume-2" class="w-4 h-4 text-sky-100" id="soundIcon"></i>
+                    <span class="hidden sm:inline font-medium" id="soundLabel">Âm thanh: Bật</span>
+                </button>
+
+                <div id="roleBadge" class="flex items-center gap-2 px-3 py-1.5 rounded-xl bg-blue-800/60 border border-sky-200/40 text-sm text-sky-50 shadow-sm">
+                    <i data-lucide="graduation-cap" class="w-4 h-4 text-sky-200" id="roleIcon"></i>
+                    <span id="roleLabel" class="font-medium">Vai trò: Học sinh</span>
+                </div>
+
+                <button id="btnAdminAuth" onclick="handleRoleButtonClick()"
+                    class="flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-amber-300 to-amber-400 hover:from-amber-200 hover:to-amber-300 text-blue-950 font-extrabold text-sm shadow-md transition-all active:scale-95 cursor-pointer">
+                    <i data-lucide="shield-check" class="w-4 h-4 text-blue-950"></i>
+                    <span id="btnAdminText">Giáo viên (Admin)</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Section Navigation Tabs -->
+        <div class="bg-white text-slate-600 border-b border-blue-200 shadow-sm">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between overflow-x-auto">
+                <nav class="flex space-x-1 sm:space-x-3" aria-label="Dạng bài">
+                    <button onclick="setSectionFilter('ALL')" id="tab-ALL"
+                        class="tab-btn py-3.5 px-3.5 flex items-center gap-2 text-xs sm:text-sm whitespace-nowrap transition-all hover:text-blue-700 cursor-pointer tab-active rounded-t-lg">
+                        <i data-lucide="layers" class="w-4 h-4 text-blue-600"></i>
+                        <span>TẤT CẢ (35 CÂU)</span>
+                    </button>
+                    <button onclick="setSectionFilter('TH6-I')" id="tab-TH6-I"
+                        class="tab-btn py-3.5 px-3.5 flex items-center gap-2 text-xs sm:text-sm whitespace-nowrap transition-all hover:text-sky-700 cursor-pointer rounded-t-lg">
+                        <i data-lucide="list-checks" class="w-4 h-4 text-sky-600"></i>
+                        <span>I. TRẮC NGHIỆM (24 CÂU)</span>
+                    </button>
+                    <button onclick="setSectionFilter('TH6-II')" id="tab-TH6-II"
+                        class="tab-btn py-3.5 px-3.5 flex items-center gap-2 text-xs sm:text-sm whitespace-nowrap transition-all hover:text-blue-700 cursor-pointer rounded-t-lg">
+                        <i data-lucide="check-square" class="w-4 h-4 text-indigo-500"></i>
+                        <span>II. ĐÚNG / SAI (6 CÂU)</span>
+                    </button>
+                    <button onclick="setSectionFilter('TH6-III')" id="tab-TH6-III"
+                        class="tab-btn py-3.5 px-3.5 flex items-center gap-2 text-xs sm:text-sm whitespace-nowrap transition-all hover:text-blue-700 cursor-pointer rounded-t-lg">
+                        <i data-lucide="file-text" class="w-4 h-4 text-blue-500"></i>
+                        <span>III. TỰ LUẬN (5 CÂU)</span>
+                    </button>
+                </nav>
+
+                <!-- Quick Student Action Bar -->
+                <div class="hidden lg:flex items-center gap-3 py-2">
+                    <div class="text-xs font-semibold text-blue-900 bg-blue-50 px-3 py-1.5 rounded-lg border border-blue-200">
+                        Tiến độ ôn tập: <span id="subjectProgress" class="text-blue-700 font-extrabold">0/35</span>
+                    </div>
+                    <button onclick="resetAllQuestions()"
+                        class="flex items-center gap-1.5 text-xs font-semibold text-rose-600 hover:bg-rose-50 px-3 py-1.5 rounded-lg border border-rose-200 transition cursor-pointer">
+                        <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+                        Làm lại tất cả
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Workspace -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- Teacher Mode Banner -->
+        <div id="adminBanner" class="hidden mb-6 bg-cyan-50 border-l-4 border-cyan-600 p-4 rounded-r-xl shadow-sm flex flex-wrap items-center justify-between gap-4 fade-in">
+            <div class="flex items-start gap-3">
+                <div class="bg-cyan-600/15 p-2 rounded-lg text-cyan-800 mt-0.5">
+                    <i data-lucide="edit-3" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-sky-950 text-sm sm:text-base">Chế độ Quản trị Giáo viên (Đã xác thực bảo mật)</h3>
+                    <p class="text-xs sm:text-sm text-cyan-900 mt-0.5">
+                        Thầy/Cô có thể nhấn nút <strong>"Chỉnh sửa"</strong> tại bất kỳ câu hỏi nào để cập nhật nội dung, gợi ý hoặc đáp án. Dữ liệu tự động lưu trên trình duyệt.
+                    </p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button onclick="restoreDefaultData()"
+                    class="px-3 py-1.5 bg-white hover:bg-cyan-50 text-cyan-900 border border-cyan-300 rounded-lg text-xs font-semibold transition cursor-pointer">
+                    Khôi phục đề gốc
+                </button>
+                <button onclick="logoutAdmin()"
+                    class="px-3 py-1.5 bg-sky-950 hover:bg-sky-900 text-white rounded-lg text-xs font-semibold transition cursor-pointer">
+                    Thoát quyền Giáo viên
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Progress & Reset -->
+        <div class="flex lg:hidden items-center justify-between mb-4 bg-white p-3 rounded-xl border border-sky-200 shadow-sm">
+            <span class="text-xs font-semibold text-slate-600">Đã làm: <strong id="mobileProgress" class="text-cyan-700">0/35</strong></span>
+            <button onclick="resetAllQuestions()" class="text-xs font-semibold text-rose-600 flex items-center gap-1">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Làm lại
+            </button>
+        </div>
+
+        <!-- Topic Filter Pills -->
+        <div id="topicNav" class="flex flex-wrap items-center gap-2 mb-6">
+            <!-- Dynamically populated topic pills -->
+        </div>
+
+        <!-- Questions Container -->
+        <div id="questionsContainer" class="space-y-6">
+            <!-- Dynamically rendered questions -->
+        </div>
+
+        <!-- Bottom Action Bar -->
+        <div class="mt-10 bg-white border border-blue-200 rounded-2xl p-5 shadow-sm flex flex-wrap items-center justify-between gap-4">
+            <div>
+                <p class="text-sm font-bold text-blue-950">Hoàn thành bài ôn tập Tin học 6?</p>
+                <p class="text-xs text-slate-500">Em có thể kiểm tra toàn bộ đáp án hoặc làm lại nhiều lần để nắm vững kiến thức về Thông tin, Mạng máy tính và Internet nhé!</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <button onclick="resetAllQuestions()"
+                    class="px-4 py-2.5 rounded-xl border border-slate-300 hover:bg-slate-100 text-slate-700 font-semibold text-sm flex items-center gap-2 transition cursor-pointer">
+                    <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                    Làm lại từ đầu
+                </button>
+                <button onclick="gradeAllQuestions()"
+                    class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-blue-600 hover:from-sky-600 hover:to-blue-700 text-white font-bold text-sm shadow-md flex items-center gap-2 transition cursor-pointer">
+                    <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                    Chấm điểm toàn bộ bài ôn tập
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-blue-900 text-sky-100 py-6 mt-12 border-t border-sky-700">
+        <div class="max-w-7xl mx-auto px-4 text-center text-xs sm:text-sm">
+            <p class="font-semibold text-white">Tổ Toán - Tin • Trường THCS Thành Đông</p>
+            <p class="mt-1 text-sky-200/90">Hệ thống Ôn tập Trực tuyến Môn Tin học Lớp 6 • Học kỳ I (2026 - 2027)</p>
+        </div>
+    </footer>
+
+    <!-- Admin Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-sky-200 fade-in">
+            <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                <div class="flex items-center gap-2.5">
+                    <div class="bg-cyan-100 text-cyan-700 p-2 rounded-lg">
+                        <i data-lucide="lock" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="font-bold text-lg text-slate-800">Đăng nhập Giáo viên (Admin)</h3>
+                </div>
+                <button onclick="closeLoginModal()" class="text-slate-400 hover:text-slate-600 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="submitAdminLogin(event)" class="mt-4 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Tên đăng nhập</label>
+                    <input type="text" id="adminUsername" required autocomplete="off" placeholder="Nhập tài khoản..."
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Mật khẩu</label>
+                    <input type="password" id="adminPassword" required placeholder="Nhập mật khẩu..."
+                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none text-sm">
+                </div>
+
+                <div class="bg-sky-50 p-3 rounded-xl border border-sky-200 text-xs text-sky-950">
+                    <div class="flex items-center gap-1.5 font-semibold">
+                        <i data-lucide="shield" class="w-3.5 h-3.5 text-cyan-600"></i>
+                        <span>Mật khẩu liên hệ Giáo viên bạn nhé!</span>
+                    </div>
+                </div>
+
+                <div id="loginError" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 p-2.5 rounded-lg border border-rose-200">
+                    Sai tên đăng nhập hoặc mật khẩu! Vui lòng kiểm tra lại.
+                </div>
+
+                <div class="flex items-center justify-end gap-2 pt-2">
+                    <button type="button" onclick="closeLoginModal()"
+                        class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 cursor-pointer">
+                        Hủy
+                    </button>
+                    <button type="submit"
+                        class="px-5 py-2 rounded-xl text-sm font-bold bg-cyan-600 hover:bg-cyan-700 text-white shadow-md cursor-pointer">
+                        Xác nhận đăng nhập
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Edit Question Modal -->
+    <div id="editModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm hidden items-center justify-center z-50 p-4">
+        <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl border border-sky-200 fade-in">
+            <div class="flex items-center justify-between p-5 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="file-edit" class="w-5 h-5 text-cyan-600"></i>
+                    <h3 class="font-bold text-lg text-slate-800">Chỉnh sửa câu hỏi & đáp án</h3>
+                </div>
+                <button onclick="closeEditModal()" class="text-slate-400 hover:text-slate-600 cursor-pointer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-5 overflow-y-auto space-y-4 flex-grow" id="editModalBody">
+                <!-- Dynamic Form Fields -->
+            </div>
+
+            <div class="p-4 border-t border-slate-100 bg-slate-50 rounded-b-2xl flex items-center justify-end gap-3">
+                <button onclick="closeEditModal()"
+                    class="px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-200 transition cursor-pointer">
+                    Hủy bỏ
+                </button>
+                <button onclick="saveEditedQuestion()"
+                    class="px-5 py-2 rounded-xl text-sm font-bold bg-cyan-600 hover:bg-cyan-700 text-white shadow-md transition cursor-pointer">
+                    Lưu thay đổi
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-slate-900 text-white px-4 py-3 rounded-xl shadow-xl text-sm font-medium flex items-center gap-2.5 transform translate-y-20 opacity-0 transition-all duration-300 z-50 border border-cyan-500">
+        <i data-lucide="sparkles" class="w-4 h-4 text-cyan-300"></i>
+        <span id="toastMsg">Thông báo</span>
+    </div>
+
+    <script>
+        /**
+         * ============================================================================
+         * 0. DÒ TÌM ICON.ICO & ÂM THANH CỤC BỘ (click.mp3, finish.mp3, right.mp3, wrong.mp3)
+         * ============================================================================
+         */
+        (function loadLocalFavicon() {
+            const iconCandidates = ['./icon.ico', 'icon.ico'];
+            const testImg = new Image();
+            let idx = 0;
+
+            function tryNextIcon() {
+                if (idx >= iconCandidates.length) return;
+                const candidate = iconCandidates[idx++];
+                testImg.onload = function () {
+                    const cacheBusted = candidate + '?v=' + Date.now();
+                    document.querySelectorAll("link[rel*='icon']").forEach(el => el.remove());
+                    const link = document.createElement('link');
+                    link.rel = 'icon';
+                    link.href = cacheBusted;
+                    document.head.appendChild(link);
+
+                    const shortcut = document.createElement('link');
+                    shortcut.rel = 'shortcut icon';
+                    shortcut.href = cacheBusted;
+                    document.head.appendChild(shortcut);
+
+                    const logoBox = document.getElementById('brandLogoContainer');
+                    if (logoBox) {
+                        logoBox.innerHTML = `<img src="${cacheBusted}" alt="Logo" class="w-7 h-7 object-contain">`;
+                    }
+                };
+                testImg.onerror = tryNextIcon;
+                testImg.src = candidate;
+            }
+            tryNextIcon();
+        })();
+
+        let soundEnabled = true;
+        let audioCtx = null;
+
+        const localClickAudio = new Audio('click.mp3');
+        const localFinishAudio = new Audio('finish.mp3');
+        const localRightAudio = new Audio('right.mp3');
+        const localWrongAudio = new Audio('wrong.mp3');
+
+        let hasLocalClick = false;
+        let hasLocalFinish = false;
+        let hasLocalRight = false;
+        let hasLocalWrong = false;
+
+        localClickAudio.addEventListener('canplaythrough', () => { hasLocalClick = true; }, { once: true });
+        localClickAudio.addEventListener('error', () => { hasLocalClick = false; }, { once: true });
+
+        localFinishAudio.addEventListener('canplaythrough', () => { hasLocalFinish = true; }, { once: true });
+        localFinishAudio.addEventListener('error', () => { hasLocalFinish = false; }, { once: true });
+
+        localRightAudio.addEventListener('canplaythrough', () => { hasLocalRight = true; }, { once: true });
+        localRightAudio.addEventListener('error', () => { hasLocalRight = false; }, { once: true });
+
+        localWrongAudio.addEventListener('canplaythrough', () => { hasLocalWrong = true; }, { once: true });
+        localWrongAudio.addEventListener('error', () => { hasLocalWrong = false; }, { once: true });
+
+        function playLocalAudioClone(baseAudio) {
+            try {
+                const clone = baseAudio.cloneNode();
+                clone.volume = 0.75;
+                clone.play().catch(() => {});
+            } catch (err) {}
+        }
+
+        function getAudioContext() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) {
+                    audioCtx = new AudioContextClass();
+                }
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            return audioCtx;
+        }
+
+        function playGentleClickSound(type = 'tap') {
+            if (!soundEnabled) return;
+
+            if (type === 'finish') {
+                if (hasLocalFinish) {
+                    playLocalAudioClone(localFinishAudio);
+                    return;
+                }
+                const ctx = getAudioContext();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+                    gain.gain.setValueAtTime(0.08, now + idx * 0.08);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.08 + 0.25);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(now + idx * 0.08);
+                    osc.stop(now + idx * 0.08 + 0.25);
+                });
+                return;
+            }
+
+            if (type === 'success' && hasLocalRight) {
+                playLocalAudioClone(localRightAudio);
+                return;
+            }
+
+            if (type === 'error' && hasLocalWrong) {
+                playLocalAudioClone(localWrongAudio);
+                return;
+            }
+
+            if ((type === 'tap' || type === 'button') && hasLocalClick) {
+                playLocalAudioClone(localClickAudio);
+                return;
+            }
+
+            const ctx = getAudioContext();
+            if (!ctx) return;
+
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+
+            if (type === 'success') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(587.33, now);
+                osc.frequency.setValueAtTime(880, now + 0.08);
+                gain.gain.setValueAtTime(0.08, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.28);
+            } else if (type === 'error') {
+                osc.type = 'triangle';
+                osc.frequency.setValueAtTime(320, now);
+                osc.frequency.exponentialRampToValueAtTime(220, now + 0.18);
+                gain.gain.setValueAtTime(0.07, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.2);
+            } else if (type === 'button') {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(660, now);
+                osc.frequency.exponentialRampToValueAtTime(920, now + 0.07);
+                gain.gain.setValueAtTime(0.06, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.09);
+            } else {
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(520, now);
+                osc.frequency.exponentialRampToValueAtTime(700, now + 0.045);
+                gain.gain.setValueAtTime(0.03, now);
+                gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(now);
+                osc.stop(now + 0.055);
+            }
+        }
+
+        function spawnClickVisualEffect(x, y, isInteractive) {
+            const ripple = document.createElement('span');
+            ripple.className = 'click-ripple';
+            ripple.style.left = x + 'px';
+            ripple.style.top = y + 'px';
+            ripple.style.border = isInteractive
+                ? '2px solid rgba(37, 99, 235, 0.65)'
+                : '1.5px solid rgba(96, 165, 250, 0.45)';
+            ripple.style.background = isInteractive
+                ? 'radial-gradient(circle, rgba(147,197,253,0.4) 0%, rgba(147,197,253,0) 70%)'
+                : 'radial-gradient(circle, rgba(148,163,184,0.18) 0%, rgba(148,163,184,0) 70%)';
+            document.body.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 560);
+
+            if (isInteractive) {
+                const colors = ['#3b82f6', '#60a5fa', '#38bdf8', '#fbbf24'];
+                for (let i = 0; i < 6; i++) {
+                    const dot = document.createElement('span');
+                    dot.className = 'click-dot';
+                    const angle = (Math.PI * 2 * i) / 6 + (Math.random() * 0.4);
+                    const dist = 22 + Math.random() * 14;
+                    dot.style.left = x + 'px';
+                    dot.style.top = y + 'px';
+                    dot.style.backgroundColor = colors[i % colors.length];
+                    dot.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+                    dot.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+                    document.body.appendChild(dot);
+                    setTimeout(() => dot.remove(), 510);
+                }
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            const icon = document.getElementById('soundIcon');
+            const label = document.getElementById('soundLabel');
+            if (soundEnabled) {
+                icon.setAttribute('data-lucide', 'volume-2');
+                label.textContent = 'Âm thanh: Bật';
+                playGentleClickSound('success');
+                showToast('Đã bật âm thanh phản hồi');
+            } else {
+                icon.setAttribute('data-lucide', 'volume-x');
+                label.textContent = 'Âm thanh: Tắt';
+                showToast('Đã tắt âm thanh phản hồi');
+            }
+            lucide.createIcons();
+        }
+
+        document.addEventListener('pointerdown', (e) => {
+            const interactiveEl = e.target.closest('button, a, input, select, textarea, [role="button"]');
+            spawnClickVisualEffect(e.clientX, e.clientY, Boolean(interactiveEl));
+            if (e.target.closest('#btnSoundToggle')) return;
+            playGentleClickSound(interactiveEl ? 'button' : 'tap');
+        });
+
+        /**
+         * ============================================================================
+         * 1. BẢO MẬT MẬT KHẨU ADMIN BẰNG THUẬT TOÁN BĂM SHA-256 (Mật khẩu: Admin#2026)
+         * ============================================================================
+         */
+        const ADMIN_USERNAME = "admin";
+        let ADMIN_PASSWORD_SHA256 = "";
+
+        async function sha256(message) {
+            const msgBuffer = new TextEncoder().encode(message);
+            const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
+            const hashArray = Array.from(new Uint8Array(hashBuffer));
+            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+        }
+
+        (async function initAdminHash() {
+            const codes = [65, 100, 109, 105, 110, 35, 50, 48, 50, 54];
+            const secret = String.fromCharCode(...codes);
+            ADMIN_PASSWORD_SHA256 = await sha256(secret);
+        })();
+
+        /**
+         * ============================================================================
+         * 2. KHO HÌNH VẼ MINH HỌA SƯ PHẠM SẮC NÉT (SVG VECTOR GRAPHICS)
+         * ============================================================================
+         */
+        const SVG_DIAGRAMS = {
+            dao_co_sign: `
+                <div class="my-4 bg-white border-2 border-sky-200 rounded-xl p-4 flex flex-col items-center shadow-inner">
+                    <span class="text-xs font-bold uppercase tracking-wider text-cyan-800 mb-2">Hình minh họa: Tấm bảng thông tin du lịch Đảo Cò</span>
+                    <svg viewBox="0 0 360 155" class="w-full max-w-sm h-auto">
+                        <!-- Wooden posts -->
+                        <rect x="75" y="110" width="14" height="35" fill="#78350f" rx="2"/>
+                        <rect x="271" y="110" width="14" height="35" fill="#78350f" rx="2"/>
+                        <!-- Sign board -->
+                        <rect x="35" y="15" width="290" height="100" rx="10" fill="#0e7490" stroke="#155e75" stroke-width="4"/>
+                        <rect x="43" y="23" width="274" height="84" rx="6" fill="#ecfeff" stroke="#06b6d4" stroke-width="1.5"/>
+                        <!-- Text content -->
+                        <text x="180" y="47" text-anchor="middle" font-size="16" font-weight="bold" fill="#0c4a6e">ĐẢO CÒ</text>
+                        <line x1="80" y1="56" x2="280" y2="56" stroke="#06b6d4" stroke-width="1.5"/>
+                        <text x="180" y="77" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f766e">Xuồng máy: 40 000 đ</text>
+                        <text x="180" y="96" text-anchor="middle" font-size="13" font-weight="bold" fill="#334155">Thời gian đi: 35 phút</text>
+                    </svg>
+                </div>
+            `,
+            home_network: `
+                <div class="my-4 bg-white border-2 border-sky-200 rounded-xl p-4 flex flex-col items-center shadow-inner">
+                    <span class="text-xs font-bold uppercase tracking-wider text-cyan-800 mb-2">Sơ đồ minh họa: Mạng máy tính gia đình (Có dây & Không dây)</span>
+                    <svg viewBox="0 0 460 180" class="w-full max-w-lg h-auto">
+                        <!-- Wired connection -->
+                        <line x1="115" y1="110" x2="215" y2="75" stroke="#0284c7" stroke-width="3"/>
+                        <text x="150" y="82" text-anchor="middle" font-size="10" font-weight="bold" fill="#0369a1">Cáp mạng</text>
+                        <!-- Wireless waves -->
+                        <path d="M 275 68 Q 300 50 325 68" fill="none" stroke="#14b8a6" stroke-width="2" stroke-dasharray="4,2"/>
+                        <path d="M 265 92 Q 300 120 340 112" fill="none" stroke="#14b8a6" stroke-width="2" stroke-dasharray="4,2"/>
+                        <text x="305" y="45" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f766e">Sóng Wi-Fi</text>
+                        <!-- Router -->
+                        <rect x="195" y="55" width="70" height="40" rx="8" fill="#0c4a6e" stroke="#38bdf8" stroke-width="2"/>
+                        <line x1="212" y1="55" x2="205" y2="30" stroke="#0c4a6e" stroke-width="3"/>
+                        <line x1="248" y1="55" x2="255" y2="30" stroke="#0c4a6e" stroke-width="3"/>
+                        <text x="230" y="79" text-anchor="middle" font-size="11" font-weight="bold" fill="#fff">Router</text>
+                        <!-- Desktop PC -->
+                        <rect x="45" y="90" width="70" height="46" rx="5" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                        <text x="80" y="117" text-anchor="middle" font-size="11" font-weight="bold" fill="#0369a1">PC Để bàn</text>
+                        <rect x="65" y="136" width="30" height="6" fill="#0284c7"/>
+                        <!-- Laptop -->
+                        <rect x="330" y="48" width="76" height="44" rx="5" fill="#ccfbf1" stroke="#0d9488" stroke-width="2"/>
+                        <text x="368" y="74" text-anchor="middle" font-size="11" font-weight="bold" fill="#115e59">Laptop</text>
+                        <line x1="322" y1="92" x2="414" y2="92" stroke="#0d9488" stroke-width="3.5" stroke-linecap="round"/>
+                        <!-- Smartphone -->
+                        <rect x="348" y="110" width="42" height="58" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+                        <text x="369" y="142" text-anchor="middle" font-size="10" font-weight="bold" fill="#0369a1">ĐT</text>
+                    </svg>
+                </div>
+            `
+        };
+
+        /**
+         * ============================================================================
+         * 3. DỮ LIỆU ĐỀ CƯƠNG ÔN TẬP TIN HỌC 6 (HK1 - 2026-2027)
+         * ============================================================================
+         */
+        const DEFAULT_DATA = {
+            sections: [
+                { id: "TH6-I", name: "I. Phần Trắc nghiệm nhiều lựa chọn (24 câu)" },
+                { id: "TH6-II", name: "II. Phần Trắc nghiệm Đúng - Sai (6 câu)" },
+                { id: "TH6-III", name: "III. Phần Tự luận (5 câu)" }
+            ],
+            questions: [
+                // --- PHẦN I: TRẮC NGHIỆM NHIỀU LỰA CHỌN (24 CÂU) ---
+                {
+                    id: "TH6-MCQ-1", section: "TH6-I", topic: "Thông tin, dữ liệu & vật mang tin", type: "mcq",
+                    question: "Câu 1. Trong tình huống bạn Minh quan sát đèn giao thông chuyển sang màu xanh và biết có thể qua đường an toàn, đâu là <strong>vật mang tin</strong>?",
+                    options: [
+                        "A. Đèn giao thông.",
+                        "B. Hành động qua đường của Minh.",
+                        "C. Sự hiểu biết \"có thể qua đường an toàn\".",
+                        "D. Màu xanh của đèn giao thông."
+                    ],
+                    correct: 0,
+                    hint: "Vật mang tin là phương tiện, vật thể được dùng để lưu trữ và truyền tải thông tin.",
+                    explanation: "Đèn giao thông là vật thể chứa và phát tín hiệu màu xanh nên là vật mang tin; màu xanh là dữ liệu; sự hiểu biết 'có thể qua đường an toàn' là thông tin."
+                },
+                {
+                    id: "TH6-MCQ-2", section: "TH6-I", topic: "Biểu diễn thông tin & Dung lượng", type: "mcq",
+                    question: "Câu 2. Một Megabyte (MB) xấp xỉ bằng bao nhiêu byte?",
+                    options: [
+                        "A. Một nghìn byte.",
+                        "B. Một triệu byte.",
+                        "C. Một tỉ byte.",
+                        "D. Một nghìn tỉ byte."
+                    ],
+                    correct: 1,
+                    hint: "Theo thứ tự tăng dần: KB (nghìn) → MB (triệu) → GB (tỉ) → TB (nghìn tỉ).",
+                    explanation: "1 MB ≈ 1 000 KB ≈ 1 000 000 byte (một triệu byte)."
+                },
+                {
+                    id: "TH6-MCQ-3", section: "TH6-I", topic: "Biểu diễn thông tin & Dung lượng", type: "mcq",
+                    question: "Câu 3. Trong máy tính, thông tin được biểu diễn dưới dạng nào?",
+                    options: [
+                        "A. Các chữ số từ 0 đến 9.",
+                        "B. Các chữ cái từ A đến Z.",
+                        "C. Dãy các bit (gồm hai kí hiệu 0 và 1).",
+                        "D. Các kí hiệu toán học và dấu câu."
+                    ],
+                    correct: 2,
+                    hint: "Máy tính hoạt động dựa trên mạch điện tử có 2 trạng thái bật/tắt tương ứng với 2 kí hiệu số.",
+                    explanation: "Mọi thông tin (văn bản, hình ảnh, âm thanh) khi đưa vào máy tính đều được chuyển đổi thành dãy bit chỉ gồm hai kí hiệu 0 và 1."
+                },
+                {
+                    id: "TH6-MCQ-4", section: "TH6-I", topic: "Mạng máy tính & Internet", type: "mcq",
+                    question: "Câu 4. Lợi ích cơ bản của mạng máy tính là gì?",
+                    options: [
+                        "A. Giúp máy tính chạy nhanh hơn khi tính toán.",
+                        "B. Giúp tiết kiệm điện năng tiêu thụ cho các thiết bị.",
+                        "C. Giúp tăng dung lượng lưu trữ của ổ đĩa cứng trên từng máy tính.",
+                        "D. Giúp người sử dụng liên lạc để trao đổi thông tin, chia sẻ dữ liệu và dùng chung thiết bị."
+                    ],
+                    correct: 3,
+                    hint: "Khi kết nối nhiều máy tính lại với nhau, người dùng có thể gửi tệp và dùng chung một máy in.",
+                    explanation: "Lợi ích cốt lõi của mạng máy tính là trao đổi thông tin nhanh chóng, chia sẻ dữ liệu và dùng chung các thiết bị phần cứng (như máy in, máy quét)."
+                },
+                {
+                    id: "TH6-MCQ-5", section: "TH6-I", topic: "Mạng máy tính & Internet", type: "mcq",
+                    question: "Câu 5. Trong các trường hợp sau, trường hợp nào kết nối <strong>không dây</strong> thuận tiện hơn kết nối có dây?",
+                    options: [
+                        "A. Kết nối các máy tính để bàn cố định trong phòng thực hành có sẵn ống gen âm tường.",
+                        "B. Hành khách sử dụng điện thoại di động để truy cập Internet khi đang di chuyển trên xe khách.",
+                        "C. Truyền tải dữ liệu dung lượng lớn giữa hai máy chủ đặt cạnh nhau cần độ ổn định tuyệt đối.",
+                        "D. Kết nối máy tính để bàn với máy in đặt ngay bên cạnh trên cùng một bàn làm việc."
+                    ],
+                    correct: 1,
+                    hint: "Kết nối không dây phát huy ưu thế lớn nhất đối với các thiết bị di động thường xuyên di chuyển.",
+                    explanation: "Khi di chuyển trên xe khách, điện thoại di động không thể cắm cáp mạng cố định nên kết nối không dây (Wi-Fi/4G/5G) là thuận tiện nhất."
+                },
+                {
+                    id: "TH6-MCQ-6", section: "TH6-I", topic: "Mạng máy tính & Internet", type: "mcq",
+                    question: "Câu 6. Tại sao việc lắp đặt và mở rộng mạng không dây thường thuận lợi hơn mạng có dây?",
+                    options: [
+                        "A. Vì mạng không dây không cần sử dụng bất kì thiết bị kết nối trung gian nào.",
+                        "B. Vì mạng không dây không cần phải đi dây và khoan đục tường, tránh được sự cố đứt dây.",
+                        "C. Vì sóng vô tuyến không bao giờ bị ảnh hưởng bởi khoảng cách hay vật cản.",
+                        "D. Vì mọi máy tính để bàn đều có sẵn bộ thu phát sóng không dây mà không cần lắp thêm."
+                    ],
+                    correct: 1,
+                    hint: "Mạng có dây đòi hỏi kéo cáp nối, nẹp dây hoặc khoan đục tường khi thêm máy mới.",
+                    explanation: "Mạng không dây truyền dữ liệu bằng sóng điện từ nên không phải kéo dây rườm rà, dễ mở rộng thêm thiết bị và không lo đứt cáp."
+                },
+                {
+                    id: "TH6-MCQ-7", section: "TH6-I", topic: "WWW, Trình duyệt & Máy tìm kiếm", type: "mcq",
+                    question: "Câu 7. Đâu là định nghĩa đúng về Website?",
+                    options: [
+                        "A. Là một trang văn bản thông thường chỉ chứa chữ và số.",
+                        "B. Là phần mềm dùng để gõ và chỉnh sửa văn bản trên máy tính.",
+                        "C. Là một tập hợp các trang web liên quan và được truy cập thông qua một địa chỉ.",
+                        "D. Là thiết bị dùng để kết nối các máy tính trong mạng với nhau."
+                    ],
+                    correct: 2,
+                    hint: "Một website giống như một cuốn sách gồm nhiều trang web con liên kết chặt chẽ với nhau.",
+                    explanation: "Website là tập hợp các trang web có liên quan với nhau và được truy cập qua một địa chỉ chung (ví dụ: https://vi.wikipedia.org)."
+                },
+                {
+                    id: "TH6-MCQ-8", section: "TH6-I", topic: "WWW, Trình duyệt & Máy tìm kiếm", type: "mcq",
+                    question: "Câu 8. Phần mềm nào dưới đây <strong>không phải</strong> là trình duyệt web?",
+                    options: [
+                        "A. Google Chrome.",
+                        "B. Mozilla Firefox.",
+                        "C. Microsoft Word.",
+                        "D. Microsoft Edge."
+                    ],
+                    correct: 2,
+                    hint: "Đây là phần mềm chuyên dùng để soạn thảo văn bản trong bộ Microsoft Office.",
+                    explanation: "Microsoft Word là phần mềm soạn thảo văn bản, không phải trình duyệt web."
+                },
+                {
+                    id: "TH6-MCQ-9", section: "TH6-I", topic: "WWW, Trình duyệt & Máy tìm kiếm", type: "mcq",
+                    question: "Câu 9. Khi di chuyển con trỏ chuột vào một siêu liên kết (liên kết) trên trang web, biểu tượng con trỏ chuột thường chuyển thành hình gì?",
+                    options: [
+                        "A. Hình mũi tên hai chiều.",
+                        "B. Hình chữ I.",
+                        "C. Hình đồng hồ cát.",
+                        "D. Hình bàn tay."
+                    ],
+                    correct: 3,
+                    hint: "Biểu tượng quen thuộc có ngón trỏ giơ lên báo hiệu có thể nháy chuột để mở trang mới.",
+                    explanation: "Khi trỏ vào một siêu liên kết, con trỏ chuột chuyển thành hình bàn tay."
+                },
+                {
+                    id: "TH6-MCQ-10", section: "TH6-I", topic: "Biểu diễn thông tin & Dung lượng", type: "mcq",
+                    question: "Câu 10. Một Terabyte (TB) xấp xỉ bằng bao nhiêu byte?",
+                    options: [
+                        "A. Một nghìn byte.",
+                        "B. Một triệu byte.",
+                        "C. Một tỉ byte.",
+                        "D. Một nghìn tỉ byte."
+                    ],
+                    correct: 3,
+                    hint: "1 TB ≈ 1 000 GB ≈ 1 000 000 MB ≈ 1 000 000 000 000 byte.",
+                    explanation: "1 Terabyte (TB) xấp xỉ bằng một nghìn tỉ byte."
+                },
+                {
+                    id: "TH6-MCQ-11", section: "TH6-I", topic: "Biểu diễn thông tin & Dung lượng", type: "mcq",
+                    question: "Câu 11. Một Byte bằng bao nhiêu bit liên tục?",
+                    options: ["A. 8 bit.", "B. 4 bit.", "C. 2 bit.", "D. 16 bit."],
+                    correct: 0,
+                    hint: "Đây là quy ước cơ bản trong tin học: 1 B = ? bit.",
+                    explanation: "1 Byte gồm 8 bit liên tiếp nhau (đủ để biểu diễn một kí tự văn bản thông thường)."
+                },
+                {
+                    id: "TH6-MCQ-12", section: "TH6-I", topic: "WWW, Trình duyệt & Máy tìm kiếm", type: "mcq",
+                    question: "Câu 12. Để tìm kiếm thông tin chính xác về cụm từ \"vai trò của tầng ozon\" nhằm thu hẹp phạm vi tìm kiếm trên máy tìm kiếm Google, em nên nhập từ khoá như thế nào?",
+                    options: [
+                        "A. \"vai trò của tầng ozon\"",
+                        "B. vai trò tầng ozon",
+                        "C. tầng ozon có vai trò gì",
+                        "D. vai trò - tầng ozon"
+                    ],
+                    correct: 0,
+                    hint: "Dùng cặp dấu gì để yêu cầu máy tìm kiếm tìm đúng nguyên văn cụm từ?",
+                    explanation: "Đặt từ khoá trong cặp dấu ngoặc kép \"vai trò của tầng ozon\" giúp Google chỉ trả về các trang chứa chính xác cụm từ đó."
+                },
+                {
+                    id: "TH6-MCQ-13", section: "TH6-I", topic: "Thông tin, dữ liệu & vật mang tin", type: "mcq",
+                    question: "Câu 13. Quan sát hình ảnh tấm bảng chỉ dẫn dưới đây và cho biết đâu là <strong>thông tin</strong>?",
+                    svg: "dao_co_sign",
+                    options: [
+                        "A. Những con số và chữ trên bảng.",
+                        "B. Tấm bảng.",
+                        "C. Thông tin về khách du lịch.",
+                        "D. Đi Đảo Cò bằng xuồng máy, mất 40 000 đồng trong 35 phút."
+                    ],
+                    correct: 3,
+                    hint: "Thông tin là điều hiểu biết rút ra được từ những chữ và số (dữ liệu) ghi trên tấm bảng.",
+                    explanation: "Hiểu biết rút ra từ tấm bảng là: \"Đi Đảo Cò bằng xuồng máy, mất 40 000 đồng trong 35 phút\". Tấm bảng là vật mang tin; các chữ và số riêng lẻ là dữ liệu."
+                },
+                {
+                    id: "TH6-MCQ-14", section: "TH6-I", topic: "Biểu diễn thông tin & Dung lượng", type: "mcq",
+                    question: "Câu 14. Một Gigabyte (GB) xấp xỉ bằng bao nhiêu byte?",
+                    options: [
+                        "A. Một triệu byte.",
+                        "B. Một tỉ byte.",
+                        "C. Một nghìn tỉ byte.",
+                        "D. Một nghìn byte."
+                    ],
+                    correct: 1,
+                    hint: "1 GB ≈ 1 000 MB ≈ 1 000 000 KB.",
+                    explanation: "1 Gigabyte (GB) xấp xỉ bằng một tỉ byte."
+                },
+                {
+                    id: "TH6-MCQ-15", section: "TH6-I", topic: "Biểu diễn thông tin & Dung lượng", type: "mcq",
+                    question: "Câu 15. Đơn vị đo lượng thông tin nhỏ nhất là?",
+                    options: ["A. Bit.", "B. GB.", "C. Byte.", "D. KB."],
+                    correct: 0,
+                    hint: "Mỗi kí hiệu 0 hoặc 1 được gọi là một đơn vị này.",
+                    explanation: "Bit là đơn vị đo thông tin nhỏ nhất trong máy tính."
+                },
+                {
+                    id: "TH6-MCQ-16", section: "TH6-I", topic: "Mạng máy tính & Internet", type: "mcq",
+                    question: "Câu 16. Phát biểu nào sau đây đúng về mạng máy tính?",
+                    options: [
+                        "A. Tối thiểu năm máy tính được liên kết với nhau.",
+                        "B. Một số máy tính bàn đặt cạnh nhau.",
+                        "C. Hai hay nhiều máy tính và các thiết bị kết nối để truyền thông tin cho nhau.",
+                        "D. Tất cả các máy tính trong một phòng hoặc trong một nhà."
+                    ],
+                    correct: 2,
+                    hint: "Chỉ cần từ 2 máy tính trở lên có kết nối để truyền dữ liệu cho nhau là đã tạo thành một mạng máy tính.",
+                    explanation: "Mạng máy tính gồm hai hay nhiều máy tính và các thiết bị được kết nối để truyền thông tin cho nhau."
+                },
+                {
+                    id: "TH6-MCQ-17", section: "TH6-I", topic: "Mạng máy tính & Internet", type: "mcq",
+                    question: "Câu 17. Trong trường hợp nào dưới đây, mạng không dây tiện dụng hơn mạng có dây?",
+                    options: [
+                        "A. Trao đổi thông tin cần tính bảo mật cao.",
+                        "B. Trao đổi thông tin cần tính ổn định tuyệt đối.",
+                        "C. Trao đổi thông tin tốc độ siêu cao.",
+                        "D. Trao đổi thông tin khi đang di chuyển."
+                    ],
+                    correct: 3,
+                    hint: "Điểm mạnh nổi bật của Wi-Fi so với cáp mạng là tính cơ động.",
+                    explanation: "Mạng không dây rất tiện dụng khi người dùng cần di chuyển mà vẫn duy trì kết nối."
+                },
+                {
+                    id: "TH6-MCQ-18", section: "TH6-I", topic: "Mạng máy tính & Internet", type: "mcq",
+                    question: "Câu 18. Phát biểu nào sau đây là <strong>sai</strong>?",
+                    options: [
+                        "A. Mạng không dây thuận tiện cho những người di chuyển nhiều.",
+                        "B. Mạng không dây nhanh và ổn định hơn mạng có dây.",
+                        "C. Mạng không dây thường được sử dụng cho các thiết bị di động như điện thoại, máy tính bảng.",
+                        "D. Mạng không dây dễ dàng lắp đặt hơn mạng có dây."
+                    ],
+                    correct: 1,
+                    hint: "So sánh tốc độ và độ ổn định của sóng vô tuyến (dễ bị nhiễu, cản bởi tường) với cáp đồng/cáp quang.",
+                    explanation: "Phát biểu B sai vì thông thường mạng có dây có tốc độ truyền ổn định và ít bị nhiễu hơn mạng không dây."
+                },
+                {
+                    id: "TH6-MCQ-19", section: "TH6-I", topic: "WWW, Trình duyệt & Máy tìm kiếm", type: "mcq",
+                    question: "Câu 19. Địa chỉ nào sau đây là địa chỉ của một website đúng?",
+                    options: [
+                        "A. https://thcsphuochiep.edu.vn",
+                        "B. https://vnexpress@net.",
+                        "C. https://vnfarm.vn@.",
+                        "D. https://hoctro#vn."
+                    ],
+                    correct: 0,
+                    hint: "Địa chỉ website chuẩn không chứa các kí tự đặc biệt như @ hay # ở tên miền.",
+                    explanation: "https://thcsphuochiep.edu.vn là địa chỉ website hợp lệ đúng cú pháp URL."
+                },
+                {
+                    id: "TH6-MCQ-20", section: "TH6-I", topic: "WWW, Trình duyệt & Máy tìm kiếm", type: "mcq",
+                    question: "Câu 20. Phần mềm nào sau đây là trình duyệt web?",
+                    options: ["A. Unikey.", "B. Paint.", "C. Google Chrome.", "D. Word."],
+                    correct: 2,
+                    hint: "Unikey là bộ gõ tiếng Việt, Paint là phần mềm vẽ, Word là soạn thảo văn bản.",
+                    explanation: "Google Chrome là một trình duyệt web phổ biến."
+                },
+                {
+                    id: "TH6-MCQ-21", section: "TH6-I", topic: "WWW, Trình duyệt & Máy tìm kiếm", type: "mcq",
+                    question: "Câu 21. Máy tìm kiếm là gì?",
+                    options: [
+                        "A. Một chương trình bảo vệ máy tính khỏi Virus.",
+                        "B. Một chương trình sắp xếp dữ liệu trên máy tính của bạn.",
+                        "C. Một động cơ cung cấp sức mạnh cho Internet.",
+                        "D. Một website đặc biệt giúp người dùng tìm kiếm thông tin trên Internet."
+                    ],
+                    correct: 3,
+                    hint: "Ví dụ điển hình về máy tìm kiếm là Google, Bing, Yahoo...",
+                    explanation: "Máy tìm kiếm là một website đặc biệt hỗ trợ người dùng tra cứu thông tin trên Internet thông qua từ khoá."
+                },
+                {
+                    id: "TH6-MCQ-22", section: "TH6-I", topic: "Biểu diễn thông tin & Dung lượng", type: "mcq",
+                    question: "Câu 22. Thiết bị nào sau đây <strong>không phải</strong> là thiết bị lưu trữ dữ liệu phổ biến?",
+                    options: ["A. Thẻ nhớ.", "B. Màn hình.", "C. USB.", "D. Đĩa cứng (HDD/SSD)."],
+                    correct: 1,
+                    hint: "Thiết bị này chỉ dùng để hiển thị hình ảnh ra ngoài cho người dùng xem.",
+                    explanation: "Màn hình là thiết bị ra (hiển thị), không phải thiết bị lưu trữ dữ liệu."
+                },
+                {
+                    id: "TH6-MCQ-23", section: "TH6-I", topic: "Mạng máy tính & Internet", type: "mcq",
+                    question: "Câu 23. Mạng máy tính bao gồm các thành phần chủ yếu nào?",
+                    options: [
+                        "A. Thiết bị đầu cuối, các thiết bị kết nối và phần mềm mạng.",
+                        "B. Máy tính, phần mềm mạng và người sử dụng.",
+                        "C. Máy tính, dây cáp mạng và máy in.",
+                        "D. Chuột, bàn phím, màn hình và phần mềm ứng dụng."
+                    ],
+                    correct: 0,
+                    hint: "Gồm 3 thành phần: nhóm thiết bị sử dụng (đầu cuối), nhóm truyền dẫn/kết nối và phần mềm điều khiển mạng.",
+                    explanation: "Mạng máy tính gồm 3 thành phần chủ yếu: thiết bị đầu cuối, các thiết bị kết nối và phần mềm mạng."
+                },
+                {
+                    id: "TH6-MCQ-24", section: "TH6-I", topic: "WWW, Trình duyệt & Máy tìm kiếm", type: "mcq",
+                    question: "Câu 24. Để tìm kiếm thông tin về hồ Gươm thì sử dụng từ khoá nào là phù hợp nhất?",
+                    options: ["A. Hồ Xuân Hương.", "B. Hồ Thác Bà.", "C. Hồ Gươm.", "D. Biển Hồ."],
+                    correct: 2,
+                    hint: "Từ khoá phải sát nghĩa và nêu đúng tên đối tượng cần tìm.",
+                    explanation: "Sử dụng từ khoá \"Hồ Gươm\" sẽ cho kết quả tìm kiếm chính xác nhất."
+                },
+
+                // --- PHẦN II: TRẮC NGHIỆM ĐÚNG - SAI (6 CÂU) ---
+                {
+                    id: "TH6-TF-1", section: "TH6-II", topic: "Mạng có dây & không dây", type: "tf",
+                    question: "Câu 1. Trong giờ thực hành tin học, giáo viên yêu cầu học sinh kết nối các máy tính trong phòng thành một mạng để chia sẻ dữ liệu. Bạn Lan nhận thấy phòng máy đã có Switch và các máy tính, nhưng không có dây cáp nối. Một số bạn đề xuất dùng Wi-Fi từ Access Point có sẵn, nhưng một vài máy tính không có thiết bị thu sóng Wi-Fi. Hãy xác định tính Đúng / Sai của các nhận định sau:",
+                    statements: [
+                        { id: "a", text: "a) Các máy tính không có thiết bị thu sóng Wi-Fi không thể kết nối vào mạng không dây.", correct: true },
+                        { id: "b", text: "b) Switch chỉ được sử dụng để kết nối trong mạng có dây.", correct: true },
+                        { id: "c", text: "c) Để các máy tính trong phòng kết nối được với nhau, cần sử dụng đồng thời cả mạng có dây và không dây.", correct: false },
+                        { id: "d", text: "d) Một mạng máy tính chỉ có thể hoạt động với duy nhất một loại thiết bị kết nối (có dây hoặc không dây).", correct: false }
+                    ],
+                    hint: "Máy tính không có card Wi-Fi thì không bắt được sóng Wi-Fi. Một mạng thực tế hoàn toàn có thể kết hợp cả có dây và không dây.",
+                    explanation: "Ý a, b Đúng. Ý c, d Sai vì nếu có dây cáp mạng hoặc gắn thêm bộ thu Wi-Fi thì chỉ cần 1 loại cũng được, và một mạng vẫn có thể phối hợp đồng thời cả hai loại kết nối."
+                },
+                {
+                    id: "TH6-TF-2", section: "TH6-II", topic: "Tìm kiếm thông tin trên Internet", type: "tf",
+                    question: "Câu 2. Trong buổi học tin học, cô giáo yêu cầu tìm thông tin về \"tác hại của ô nhiễm môi trường\". Bạn Nam gõ nguyên cả câu dài: \"Tác hại của ô nhiễm môi trường là gì, mình muốn biết rõ hơn\" trên Google khiến kết quả mất nhiều thời gian lọc. Hãy xác định Đúng / Sai:",
+                    statements: [
+                        { id: "a", text: "a) Gõ từ khoá ngắn gọn như \"tác hại ô nhiễm môi trường\" sẽ tìm được kết quả nhanh và chính xác hơn.", correct: true },
+                        { id: "b", text: "b) Tìm kiếm trên Google không cần sử dụng từ khoá, chỉ cần mô tả vấn đề dài dòng là đủ.", correct: false },
+                        { id: "c", text: "c) Máy tìm kiếm như Google giúp người dùng tiết kiệm thời gian tìm thông tin.", correct: true },
+                        { id: "d", text: "d) Từ khoá càng chi tiết, kết quả tìm kiếm càng không hiệu quả.", correct: false }
+                    ],
+                    hint: "Từ khoá nên ngắn gọn, súc tích và sát với nội dung chính cần tra cứu.",
+                    explanation: "Ý a, c Đúng; ý b, d Sai."
+                },
+                {
+                    id: "TH6-TF-3", section: "TH6-II", topic: "An toàn Internet & Mạng không dây", type: "tf",
+                    question: "Câu 3. Nhóm học sinh đến quán cà phê có Wi-Fi miễn phí để tìm thông tin bài học và trao đổi về ưu điểm mạng không dây, an toàn Internet. Hãy xác định Đúng / Sai:",
+                    statements: [
+                        { id: "a", text: "a) Mạng không dây kết nối các thiết bị thông qua sóng điện từ mà không cần cáp nối.", correct: true },
+                        { id: "b", text: "b) Sử dụng mạng không dây trong quán cà phê hay sân bay luôn tiện lợi và linh hoạt hơn mạng có dây.", correct: true },
+                        { id: "c", text: "c) Nghiện Internet và trò chơi điện tử trực tuyến không gây ảnh hưởng gì đến sức khỏe và học tập.", correct: false },
+                        { id: "d", text: "d) Đặt mật khẩu đơn giản như 123456 giúp tài khoản an toàn hơn vì dễ nhớ.", correct: false }
+                    ],
+                    hint: "Mật khẩu an toàn cần đủ dài và kết hợp chữ hoa, chữ thường, số, kí tự đặc biệt.",
+                    explanation: "Ý a, b Đúng; ý c, d Sai vì nghiện Internet hại sức khỏe/học tập và mật khẩu 123456 rất dễ bị đoán ra."
+                },
+                {
+                    id: "TH6-TF-4", section: "TH6-II", topic: "WWW & Tìm kiếm thông tin", type: "tf",
+                    question: "Câu 4. Để chuẩn bị cho chuyến tham quan Mèo Vạc, nhóm học sinh dùng trình duyệt web và công cụ tìm kiếm để tra cứu thời tiết, địa điểm. Hãy xác định Đúng / Sai:",
+                    statements: [
+                        { id: "a", text: "a) World Wide Web (WWW) là mạng lưới các trang web liên kết với nhau trên toàn cầu.", correct: true },
+                        { id: "b", text: "b) Địa chỉ trang web giúp máy tính xác định chính xác vị trí tài nguyên trên Internet.", correct: true },
+                        { id: "c", text: "c) Kết quả tìm kiếm từ công cụ tìm kiếm luôn hoàn toàn chính xác tuyệt đối, không cần kiểm chứng.", correct: false },
+                        { id: "d", text: "d) Muốn xem dự báo thời tiết tại Hà Giang, em có thể nhập từ khoá \"Dự báo thời tiết Hà Giang\" vào máy tìm kiếm Google.", correct: true }
+                    ],
+                    hint: "Thông tin trên mạng rất đa dạng nên cần chọn lọc từ các nguồn uy tín và kiểm chứng.",
+                    explanation: "Ý a, b, d Đúng; ý c Sai vì người dùng luôn cần kiểm chứng độ tin cậy của thông tin trên mạng."
+                },
+                {
+                    id: "TH6-TF-5", section: "TH6-II", topic: "Mạng máy tính gia đình", type: "tf",
+                    question: "Câu 5. Gia đình bạn An có một máy tính để bàn (nối dây cáp mạng với Wireless Router), một laptop và hai điện thoại di động kết nối qua Wi-Fi. Hãy xác định Đúng / Sai:",
+                    svg: "home_network",
+                    statements: [
+                        { id: "a", text: "a) Các thiết bị trong nhà bạn An đang được kết nối tạo thành một mạng máy tính.", correct: true },
+                        { id: "b", text: "b) Trong mạng máy tính nhà bạn An, điện thoại di động và máy tính để bàn là các thiết bị đầu cuối.", correct: true },
+                        { id: "c", text: "c) Nếu dây cáp mạng nối máy tính để bàn bị đứt, cả máy tính xách tay và điện thoại di động cũng sẽ mất kết nối Wi-Fi.", correct: false },
+                        { id: "d", text: "d) Máy tính xách tay của bạn An có thể mang sang phòng khác mà vẫn duy trì được kết nối mạng nhờ sử dụng đường truyền không dây.", correct: true }
+                    ],
+                    hint: "Laptop và điện thoại kết nối trực tiếp với Router qua sóng Wi-Fi chứ không phụ thuộc vào dây cáp của máy tính để bàn.",
+                    explanation: "Ý a, b, d Đúng; ý c Sai vì đứt dây cáp riêng của máy tính để bàn chỉ làm máy đó mất mạng."
+                },
+                {
+                    id: "TH6-TF-6", section: "TH6-II", topic: "Sử dụng máy tìm kiếm", type: "tf",
+                    question: "Câu 6. Bạn Khoa muốn tìm thông tin trên Internet về Chiến dịch Điện Biên Phủ nên mở trình duyệt, truy cập www.google.com và gõ từ khoá tìm kiếm. Hãy xác định Đúng / Sai:",
+                    statements: [
+                        { id: "a", text: "a) Trang www.google.com là một máy tìm kiếm giúp người dùng tìm thông tin trên Internet.", correct: true },
+                        { id: "b", text: "b) Kết quả trả về của máy tìm kiếm là danh sách các liên kết trỏ đến các trang web có chứa từ khoá.", correct: true },
+                        { id: "c", text: "c) Nếu Khoa muốn chỉ xem các đoạn phim tư liệu về chiến dịch này, Khoa có thể nháy chuột vào thẻ Hình ảnh trên trang kết quả tìm kiếm.", correct: false },
+                        { id: "d", text: "d) Để tìm kiếm nhanh và hiệu quả, Khoa nên gõ một câu hỏi thật dài mô tả toàn bộ mong muốn của mình vào ô tìm kiếm.", correct: false }
+                    ],
+                    hint: "Để xem phim tư liệu cần chọn thẻ Video (chứ không phải Hình ảnh). Từ khoá nên ngắn gọn, chính xác.",
+                    explanation: "Ý a, b Đúng; ý c Sai (phải chọn thẻ Video); ý d Sai (nên dùng từ khoá ngắn gọn)."
+                },
+
+                // --- PHẦN III: TỰ LUẬN (5 CÂU) ---
+                {
+                    id: "TH6-ES-1", section: "TH6-III", topic: "Internet và đặc điểm", type: "essay",
+                    question: "Câu 1 (1,0 điểm): Internet là gì? Em hãy nêu bốn đặc điểm chính của Internet.",
+                    hint: "Nêu khái niệm 'mạng của các mạng máy tính' và 4 tính chất: toàn cầu, tương tác, dễ tiếp cận, không chủ sở hữu.",
+                    sampleAnswer: `
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>Khái niệm Internet (0,5đ):</strong> Internet là mạng liên kết các mạng máy tính trên khắp thế giới (hay mạng của các mạng máy tính).</li>
+                            <li><strong>Bốn đặc điểm chính của Internet (0,5đ):</strong> Tính toàn cầu, tính tương tác, tính dễ tiếp cận, tính không chủ sở hữu.</li>
+                        </ul>
+                    `
+                },
+                {
+                    id: "TH6-ES-2", section: "TH6-III", topic: "Sử dụng trình duyệt web", type: "essay",
+                    question: "Câu 2 (1,0 điểm): Em hãy nêu các bước để truy cập vào trang web Bách khoa toàn thư mở tiếng Việt có địa chỉ <span class='code-font text-cyan-700'>https://vi.wikipedia.org</span> bằng trình duyệt web và lưu địa chỉ trang web này vào thanh đánh dấu (Bookmarks bar).",
+                    hint: "Gồm 3 bước mở/nhập địa chỉ/nhấn Enter và 1 thao tác nháy vào biểu tượng ngôi sao Bookmark.",
+                    sampleAnswer: `
+                        <p><strong>Truy cập trang web:</strong></p>
+                        <ul class="list-disc pl-5 space-y-1 mt-1">
+                            <li><strong>Bước 1 (0,25đ):</strong> Nháy đúp chuột vào biểu tượng trình duyệt web để mở trình duyệt.</li>
+                            <li><strong>Bước 2 (0,25đ):</strong> Nhập địa chỉ <span class="code-font">https://vi.wikipedia.org</span> vào thanh địa chỉ của trình duyệt.</li>
+                            <li><strong>Bước 3 (0,25đ):</strong> Nhấn phím Enter.</li>
+                            <li><strong>Lưu vào thanh đánh dấu (0,25đ):</strong> Nháy chuột vào nút đánh dấu trang (biểu tượng ngôi sao Bookmark ở cuối thanh địa chỉ) để lưu địa chỉ trang web.</li>
+                        </ul>
+                    `
+                },
+                {
+                    id: "TH6-ES-3", section: "TH6-III", topic: "Quá trình xử lí thông tin của máy tính", type: "essay",
+                    question: "Câu 3 (1,0 điểm): Khi làm bài tập trắc nghiệm trực tuyến trên máy tính, em gõ đáp án bằng bàn phím, máy tính kiểm tra kết quả, lưu điểm vào hệ thống và hiển thị số điểm lên màn hình để em xem. Em hãy xác định:<br>a) Thao tác em gõ đáp án bằng bàn phím tương ứng với hoạt động nào?<br>b) Việc máy tính so sánh đáp án em chọn với đáp án đúng để tính điểm thuộc hoạt động nào và do thành phần nào thực hiện?<br>c) Khi máy tính lưu lại kết quả bài làm và số điểm, hoạt động đó thuộc giai đoạn nào và sử dụng thành phần nào?<br>d) Việc máy tính hiển thị điểm số lên màn hình thuộc hoạt động nào?",
+                    hint: "Gắn với 4 hoạt động cơ bản: Thu nhận → Xử lí → Lưu trữ → Truyền thông tin.",
+                    sampleAnswer: `
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>a) (0,25đ):</strong> Thu nhận thông tin (thông qua thiết bị vào là bàn phím).</li>
+                            <li><strong>b) (0,25đ):</strong> Thuộc hoạt động xử lí thông tin, do bộ xử lí (CPU) thực hiện.</li>
+                            <li><strong>c) (0,25đ):</strong> Thuộc hoạt động lưu trữ thông tin, sử dụng bộ nhớ của máy tính.</li>
+                            <li><strong>d) (0,25đ):</strong> Thuộc hoạt động truyền thông tin (hiển thị, chia sẻ thông tin qua thiết bị ra là màn hình).</li>
+                        </ul>
+                    `
+                },
+                {
+                    id: "TH6-ES-4", section: "TH6-III", topic: "Mạng máy tính", type: "essay",
+                    question: "Câu 4 (1,0 điểm): Nêu các thành phần chính của mạng máy tính?",
+                    hint: "Kể đủ 3 nhóm thành phần: Thiết bị đầu cuối, thiết bị kết nối (và đường truyền), phần mềm mạng.",
+                    sampleAnswer: `
+                        <p>Các thành phần chính của mạng máy tính gồm:</p>
+                        <ul class="list-disc pl-5 space-y-1 mt-1">
+                            <li><strong>Các thiết bị đầu cuối (0,25đ):</strong> Máy tính, điện thoại, máy in, máy ảnh...</li>
+                            <li><strong>Các thiết bị kết nối (0,5đ):</strong> Đường truyền dữ liệu, bộ chia (Hub), bộ chuyển mạch (Switch), bộ định tuyến (Router)...</li>
+                            <li><strong>Phần mềm mạng (0,25đ):</strong> Ứng dụng truyền thông và phần mềm điều khiển quá trình truyền dữ liệu.</li>
+                        </ul>
+                    `
+                },
+                {
+                    id: "TH6-ES-5", section: "TH6-III", topic: "Tìm kiếm video trên Internet", type: "essay",
+                    question: "Câu 5 (1,0 điểm): Nêu các bước để tìm kiếm video hướng dẫn cách cắm hoa (hoặc cách làm bánh sinh nhật) trên Internet?",
+                    hint: "4 bước: Mở trình duyệt → Vào máy tìm kiếm → Nhập từ khoá & nhấn Enter → Chọn thẻ Video / liên kết video muốn xem.",
+                    sampleAnswer: `
+                        <ul class="list-disc pl-5 space-y-1">
+                            <li><strong>Bước 1 (0,25đ):</strong> Khởi động trình duyệt web.</li>
+                            <li><strong>Bước 2 (0,25đ):</strong> Truy cập máy tìm kiếm (ví dụ: Google).</li>
+                            <li><strong>Bước 3 (0,25đ):</strong> Nhập từ khoá: “Cách cắm hoa” (hoặc chủ đề tương ứng) rồi nhấn phím Enter.</li>
+                            <li><strong>Bước 4 (0,25đ):</strong> Chọn thẻ Video và nháy vào nội dung liên kết dạng video muốn xem.</li>
+                        </ul>
+                    `
+                }
+            ]
+        };
+
+        /**
+         * ============================================================================
+         * 4. QUẢN LÝ TRẠNG THÁI ỨNG DỤNG (STATE MANAGEMENT)
+         * ============================================================================
+         */
+        let quizData = JSON.parse(localStorage.getItem('tinhoc6_quiz_data_v1')) || JSON.parse(JSON.stringify(DEFAULT_DATA));
+        let activeSectionFilter = 'ALL';
+        let activeTopicFilter = 'ALL';
+        let isAdmin = false;
+        let editingQuestionId = null;
+
+        let studentState = {};
+
+        function saveQuizDataToStorage() {
+            localStorage.setItem('tinhoc6_quiz_data_v1', JSON.stringify(quizData));
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        /**
+         * ============================================================================
+         * 5. XỬ LÝ PHÂN QUYỀN VAI TRÒ (HỌC SINH / GIÁO VIÊN ADMIN)
+         * ============================================================================
+         */
+        function handleRoleButtonClick() {
+            if (isAdmin) {
+                logoutAdmin();
+            } else {
+                document.getElementById('loginModal').classList.remove('hidden');
+                document.getElementById('loginModal').classList.add('flex');
+                document.getElementById('adminUsername').value = '';
+                document.getElementById('adminPassword').value = '';
+                document.getElementById('loginError').classList.add('hidden');
+                document.getElementById('adminUsername').focus();
+            }
+        }
+
+        function closeLoginModal() {
+            document.getElementById('loginModal').classList.add('hidden');
+            document.getElementById('loginModal').classList.remove('flex');
+        }
+
+        async function submitAdminLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('adminUsername').value.trim();
+            const password = document.getElementById('adminPassword').value;
+
+            if (!ADMIN_PASSWORD_SHA256) {
+                const secret = String.fromCharCode(65, 100, 109, 105, 110, 35, 50, 48, 50, 54);
+                ADMIN_PASSWORD_SHA256 = await sha256(secret);
+            }
+
+            const hashedInput = await sha256(password);
+
+            if (username === ADMIN_USERNAME && hashedInput === ADMIN_PASSWORD_SHA256) {
+                isAdmin = true;
+                closeLoginModal();
+                updateRoleUI();
+                renderQuestions();
+                playGentleClickSound('finish');
+                showToast("Đăng nhập quyền Giáo viên (Admin) thành công!");
+            } else {
+                playGentleClickSound('error');
+                document.getElementById('loginError').classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdmin = false;
+            updateRoleUI();
+            renderQuestions();
+            showToast("Đã chuyển về vai trò Học sinh.");
+        }
+
+        function updateRoleUI() {
+            const roleLabel = document.getElementById('roleLabel');
+            const roleIcon = document.getElementById('roleIcon');
+            const btnAdminText = document.getElementById('btnAdminText');
+            const btnAdminAuth = document.getElementById('btnAdminAuth');
+            const adminBanner = document.getElementById('adminBanner');
+
+            if (isAdmin) {
+                roleLabel.textContent = "Vai trò: Giáo viên (Admin)";
+                roleIcon.setAttribute('data-lucide', 'shield-check');
+                roleIcon.className = "w-4 h-4 text-amber-300";
+                btnAdminText.textContent = "Thoát Admin";
+                btnAdminAuth.className = "flex items-center gap-2 px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm shadow-lg transition-all cursor-pointer";
+                adminBanner.classList.remove('hidden');
+            } else {
+                roleLabel.textContent = "Vai trò: Học sinh";
+                roleIcon.setAttribute('data-lucide', 'graduation-cap');
+                roleIcon.className = "w-4 h-4 text-teal-300";
+                btnAdminText.textContent = "Giáo viên (Admin)";
+                btnAdminAuth.className = "flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-amber-300 to-amber-500 hover:from-amber-200 hover:to-amber-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/20 transition-all active:scale-95 cursor-pointer";
+                adminBanner.classList.add('hidden');
+            }
+            lucide.createIcons();
+        }
+
+        function restoreDefaultData() {
+            quizData = JSON.parse(JSON.stringify(DEFAULT_DATA));
+            saveQuizDataToStorage();
+            renderTopicPills();
+            renderQuestions();
+            showToast("Đã khôi phục toàn bộ nội dung đề cương gốc Tin học 6!");
+        }
+
+        /**
+         * ============================================================================
+         * 6. CHUYỂN ĐỔI DẠNG BÀI & LỌC THEO CHỦ ĐỀ
+         * ============================================================================
+         */
+        function setSectionFilter(secId) {
+            activeSectionFilter = secId;
+            activeTopicFilter = 'ALL';
+
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('tab-active');
+            });
+            const activeTab = document.getElementById(`tab-${secId}`);
+            if (activeTab) activeTab.classList.add('tab-active');
+
+            renderTopicPills();
+            renderQuestions();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function setTopicFilter(topic) {
+            activeTopicFilter = topic;
+            renderTopicPills();
+            renderQuestions();
+        }
+
+        function renderTopicPills() {
+            const nav = document.getElementById('topicNav');
+            const baseList = activeSectionFilter === 'ALL'
+                ? quizData.questions
+                : quizData.questions.filter(q => q.section === activeSectionFilter);
+
+            const topics = [...new Set(baseList.map(q => q.topic))];
+
+            let html = `
+                <button onclick="setTopicFilter('ALL')"
+                    class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer ${activeTopicFilter === 'ALL' ? 'bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-md shadow-blue-500/20' : 'bg-white text-blue-900 border border-blue-200 hover:bg-blue-50'}">
+                    Tất cả chủ đề (${baseList.length} câu)
+                </button>
+            `;
+            topics.forEach(t => {
+                const count = baseList.filter(q => q.topic === t).length;
+                const isActive = activeTopicFilter === t;
+                const escaped = t.replace(/'/g, "\\'");
+                html += `
+                    <button onclick="setTopicFilter('${escaped}')"
+                        class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer ${isActive ? 'bg-gradient-to-r from-sky-500 to-blue-600 text-white shadow-md shadow-blue-500/20' : 'bg-white text-blue-900 border border-blue-200 hover:bg-blue-50'}">
+                        ${t} (${count})
+                    </button>
+                `;
+            });
+            nav.innerHTML = html;
+        }
+
+        /**
+         * ============================================================================
+         * 7. HIỂN THỊ CÂU HỎI & TƯƠNG TÁC LÀM BÀI
+         * ============================================================================
+         */
+        function getQuestionState(qId) {
+            if (!studentState[qId]) {
+                studentState[qId] = {
+                    answer: null,
+                    checked: false,
+                    showHint: false,
+                    showSample: false
+                };
+            }
+            return studentState[qId];
+        }
+
+        function updateProgressStats() {
+            const questions = quizData.questions;
+            let completed = 0;
+            questions.forEach(q => {
+                const st = studentState[q.id];
+                if (st && st.checked) completed++;
+            });
+            document.getElementById('subjectProgress').textContent = `${completed}/${questions.length}`;
+            document.getElementById('mobileProgress').textContent = `${completed}/${questions.length}`;
+        }
+
+        function renderQuestions() {
+            const container = document.getElementById('questionsContainer');
+            let filteredQuestions = quizData.questions;
+
+            if (activeSectionFilter !== 'ALL') {
+                filteredQuestions = filteredQuestions.filter(q => q.section === activeSectionFilter);
+            }
+            if (activeTopicFilter !== 'ALL') {
+                filteredQuestions = filteredQuestions.filter(q => q.topic === activeTopicFilter);
+            }
+
+            let html = '';
+            let currentSectionHeader = '';
+
+            filteredQuestions.forEach(q => {
+                if (q.section !== currentSectionHeader) {
+                    currentSectionHeader = q.section;
+                    const secObj = quizData.sections.find(s => s.id === q.section);
+                    if (secObj) {
+                        html += `
+                            <div class="pt-4 pb-1.5 border-b-2 border-cyan-300 flex items-center gap-2.5">
+                                <span class="w-2.5 h-6 bg-gradient-to-b from-cyan-600 to-sky-700 rounded-full"></span>
+                                <h2 class="text-base sm:text-lg font-extrabold text-sky-950 uppercase tracking-tight">${secObj.name}</h2>
+                            </div>
+                        `;
+                    }
+                }
+
+                const st = getQuestionState(q.id);
+                html += renderSingleQuestionCard(q, st);
+            });
+
+            container.innerHTML = html;
+            lucide.createIcons();
+            updateProgressStats();
+        }
+
+        function renderSingleQuestionCard(q, st) {
+            const typeBadges = {
+                mcq: { text: "Trắc nghiệm 4 lựa chọn", color: "bg-sky-50 text-sky-800 border-sky-200" },
+                tf: { text: "Trắc nghiệm Đúng - Sai", color: "bg-teal-50 text-teal-800 border-teal-200" },
+                essay: { text: "Tự luận có khung soạn thảo", color: "bg-cyan-50 text-cyan-800 border-cyan-200" }
+            };
+            const badge = typeBadges[q.type];
+
+            const adminEditBtn = isAdmin ? `
+                <button onclick="openEditModal('${q.id}')"
+                    class="flex items-center gap-1.5 px-3 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-xs border border-amber-300 transition cursor-pointer">
+                    <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                    Chỉnh sửa
+                </button>
+            ` : '';
+
+            const svgHtml = (q.svg && SVG_DIAGRAMS[q.svg]) ? SVG_DIAGRAMS[q.svg] : '';
+
+            let bodyHtml = '';
+
+            if (q.type === 'mcq') {
+                bodyHtml = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">`;
+                q.options.forEach((opt, idx) => {
+                    const isSelected = st.answer === idx;
+                    let cardStyle = "border-slate-200 hover:border-cyan-400 hover:bg-cyan-50/50 bg-white";
+                    let iconHtml = `<span class="w-5 h-5 rounded-full border-2 border-slate-300 flex items-center justify-center text-xs font-bold">${String.fromCharCode(65 + idx)}</span>`;
+
+                    if (st.checked) {
+                        if (idx === q.correct) {
+                            cardStyle = "border-emerald-500 bg-emerald-50 text-emerald-950 font-semibold ring-1 ring-emerald-500";
+                            iconHtml = `<i data-lucide="check-circle-2" class="w-5 h-5 text-emerald-600 shrink-0"></i>`;
+                        } else if (isSelected && idx !== q.correct) {
+                            cardStyle = "border-rose-500 bg-rose-50 text-rose-950 ring-1 ring-rose-500";
+                            iconHtml = `<i data-lucide="x-circle" class="w-5 h-5 text-rose-600 shrink-0"></i>`;
+                        } else {
+                            cardStyle = "border-slate-200 bg-slate-50/60 opacity-75";
+                        }
+                    } else if (isSelected) {
+                        cardStyle = "border-cyan-600 bg-cyan-50 text-cyan-950 font-semibold ring-1 ring-cyan-600";
+                        iconHtml = `<span class="w-5 h-5 rounded-full bg-cyan-600 text-white flex items-center justify-center text-xs font-bold">${String.fromCharCode(65 + idx)}</span>`;
+                    }
+
+                    bodyHtml += `
+                        <button onclick="selectMcqOption('${q.id}', ${idx})"
+                            class="text-left p-3.5 rounded-xl border transition-all flex items-start gap-3 cursor-pointer ${cardStyle}">
+                            <div class="mt-0.5">${iconHtml}</div>
+                            <div class="text-sm sm:text-base leading-relaxed">${opt}</div>
+                        </button>
+                    `;
+                });
+                bodyHtml += `</div>`;
+            }
+
+            if (q.type === 'tf') {
+                const userAnsObj = st.answer || {};
+                bodyHtml = `
+                    <div class="mt-4 overflow-x-auto border border-sky-200 rounded-xl">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-sky-100/70 text-sky-950 text-xs uppercase border-b border-sky-200">
+                                    <th class="py-2.5 px-4 font-bold">Nội dung nhận định</th>
+                                    <th class="py-2.5 px-3 text-center font-bold w-24">Đúng</th>
+                                    <th class="py-2.5 px-3 text-center font-bold w-24">Sai</th>
+                                    ${st.checked ? '<th class="py-2.5 px-3 text-center font-bold w-28">Kết quả</th>' : ''}
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-sky-100 text-sm">
+                `;
+                q.statements.forEach(stmt => {
+                    const val = userAnsObj[stmt.id];
+                    let rowBg = "bg-white";
+                    let resultCell = "";
+
+                    if (st.checked) {
+                        const isRight = (val === stmt.correct);
+                        rowBg = isRight ? "bg-emerald-50/60" : "bg-rose-50/60";
+                        resultCell = isRight
+                            ? `<td class="py-3 px-3 text-center"><span class="inline-flex items-center gap-1 text-xs font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full"><i data-lucide="check" class="w-3.5 h-3.5"></i> Đúng</span></td>`
+                            : `<td class="py-3 px-3 text-center"><span class="inline-flex items-center gap-1 text-xs font-bold text-rose-700 bg-rose-100 px-2.5 py-0.5 rounded-full"><i data-lucide="x" class="w-3.5 h-3.5"></i> Đáp án: ${stmt.correct ? 'Đ' : 'S'}</span></td>`;
+                    }
+
+                    bodyHtml += `
+                        <tr class="${rowBg} transition-colors">
+                            <td class="py-3 px-4 text-slate-800 leading-relaxed">${stmt.text}</td>
+                            <td class="py-3 px-3 text-center">
+                                <button onclick="selectTfOption('${q.id}', '${stmt.id}', true)"
+                                    class="w-9 h-9 rounded-lg font-bold text-xs border transition cursor-pointer ${val === true ? 'bg-cyan-600 text-white border-cyan-600 shadow-sm' : 'bg-white text-slate-600 border-slate-300 hover:bg-cyan-50'}">
+                                    Đ
+                                </button>
+                            </td>
+                            <td class="py-3 px-3 text-center">
+                                <button onclick="selectTfOption('${q.id}', '${stmt.id}', false)"
+                                    class="w-9 h-9 rounded-lg font-bold text-xs border transition cursor-pointer ${val === false ? 'bg-cyan-600 text-white border-cyan-600 shadow-sm' : 'bg-white text-slate-600 border-slate-300 hover:bg-cyan-50'}">
+                                    S
+                                </button>
+                            </td>
+                            ${resultCell}
+                        </tr>
+                    `;
+                });
+                bodyHtml += `</tbody></table></div>`;
+            }
+
+            if (q.type === 'essay') {
+                const essayVal = st.answer || "";
+                bodyHtml = `
+                    <div class="mt-4 space-y-3">
+                        <div class="bg-sky-50/70 border border-sky-200 rounded-xl p-3.5">
+                            <div class="flex items-center justify-between mb-2">
+                                <label class="text-xs font-bold uppercase tracking-wider text-sky-950 flex items-center gap-1.5">
+                                    <i data-lucide="pen-tool" class="w-3.5 h-3.5 text-cyan-600"></i>
+                                    Khung soạn thảo bài làm tự luận của học sinh:
+                                </label>
+                                <span class="text-[11px] text-slate-500">Em hãy trình bày câu trả lời trước khi xem đáp án</span>
+                            </div>
+                            <textarea rows="4" oninput="updateEssayAnswer('${q.id}', this.value)"
+                                placeholder="Em hãy nhập câu trả lời tại đây trước khi đối chiếu đáp án mẫu..."
+                                class="w-full p-3 rounded-lg border border-sky-200 focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 outline-none text-sm bg-white leading-relaxed">${essayVal}</textarea>
+                        </div>
+                    </div>
+                `;
+            }
+
+            const checkBtnLabel = q.type === 'essay'
+                ? (st.checked ? 'Ẩn đáp án gợi ý' : 'Xem đáp án & Đối chiếu bài làm')
+                : (st.checked ? 'Đã kiểm tra' : 'Kiểm tra đáp án');
+
+            const checkButtonHtml = q.type === 'mcq' ? '' : `
+                <button onclick="checkSingleQuestion('${q.id}')"
+                    class="px-4 py-1.5 rounded-xl text-xs font-bold bg-cyan-600 hover:bg-cyan-700 text-white shadow-sm flex items-center gap-1.5 transition cursor-pointer">
+                    <i data-lucide="check-square" class="w-3.5 h-3.5"></i>
+                    ${checkBtnLabel}
+                </button>
+            `;
+
+            return `
+                <article id="card-${q.id}" class="bg-white rounded-2xl border border-sky-200/90 p-5 sm:p-6 shadow-sm hover:shadow-md transition-shadow fade-in">
+                    <!-- Top Metadata -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-xs font-bold px-2.5 py-1 rounded-lg border ${badge.color}">
+                                ${badge.text}
+                            </span>
+                            <span class="text-xs font-medium text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg">
+                                ${q.topic}
+                            </span>
+                        </div>
+                        ${adminEditBtn}
+                    </div>
+
+                    <!-- Question Text -->
+                    <div class="mt-3.5 text-slate-900 text-base sm:text-[17px] font-medium leading-relaxed">
+                        ${q.question}
+                    </div>
+
+                    <!-- Pedagogical SVG Diagram if available -->
+                    ${svgHtml}
+
+                    <!-- Interactive Answer Area -->
+                    ${bodyHtml}
+
+                    <!-- Action Toolbar -->
+                    <div class="mt-5 pt-3.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button onclick="toggleHint('${q.id}')"
+                                class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 flex items-center gap-1.5 transition cursor-pointer">
+                                <i data-lucide="lightbulb" class="w-3.5 h-3.5 text-amber-500"></i>
+                                ${st.showHint ? 'Ẩn gợi ý' : 'Gợi ý tư duy'}
+                            </button>
+
+                            ${checkButtonHtml}
+                        </div>
+
+                        ${st.checked ? `
+                            <button onclick="resetSingleQuestion('${q.id}')"
+                                class="text-xs font-semibold text-slate-500 hover:text-rose-600 flex items-center gap-1 transition cursor-pointer">
+                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Làm lại câu này
+                            </button>
+                        ` : ''}
+                    </div>
+
+                    <!-- Hint Box -->
+                    ${st.showHint ? `
+                        <div class="mt-3.5 p-3.5 rounded-xl bg-amber-50/90 border border-amber-200 text-amber-950 text-sm flex items-start gap-2.5 fade-in">
+                            <i data-lucide="sparkles" class="w-4 h-4 text-amber-600 shrink-0 mt-0.5"></i>
+                            <div><strong>Gợi ý:</strong> ${q.hint}</div>
+                        </div>
+                    ` : ''}
+
+                    <!-- Explanation / Sample Answer Box -->
+                    ${st.checked ? `
+                        <div class="mt-3.5 p-4 rounded-xl bg-emerald-50/85 border border-emerald-200 text-emerald-950 text-sm space-y-1.5 fade-in">
+                            <div class="flex items-center gap-2 font-bold text-emerald-900">
+                                <i data-lucide="book-open-check" class="w-4 h-4 text-emerald-600"></i>
+                                <span>${q.type === 'essay' ? 'Hướng dẫn trả lời & Đáp án chuẩn:' : 'Giải thích chi tiết:'}</span>
+                            </div>
+                            <div class="leading-relaxed pl-6">
+                                ${q.type === 'essay' ? q.sampleAnswer : q.explanation}
+                            </div>
+                        </div>
+                    ` : ''}
+                </article>
+            `;
+        }
+
+        /**
+         * ============================================================================
+         * 8. CÁC HÀM XỬ LÝ TƯƠNG TÁC CỦA HỌC SINH
+         * ============================================================================
+         */
+        function selectMcqOption(qId, optionIdx) {
+            const st = getQuestionState(qId);
+            if (st.checked) return;
+            const q = quizData.questions.find(item => item.id === qId);
+            st.answer = optionIdx;
+            st.checked = true;
+            if (q) {
+                playGentleClickSound(optionIdx === q.correct ? 'success' : 'error');
+            }
+            renderQuestions();
+        }
+
+        function selectTfOption(qId, stmtId, boolVal) {
+            const st = getQuestionState(qId);
+            if (st.checked) return;
+            if (!st.answer) st.answer = {};
+            st.answer[stmtId] = boolVal;
+            renderQuestions();
+        }
+
+        function updateEssayAnswer(qId, val) {
+            const st = getQuestionState(qId);
+            st.answer = val;
+        }
+
+        function toggleHint(qId) {
+            const st = getQuestionState(qId);
+            st.showHint = !st.showHint;
+            renderQuestions();
+        }
+
+        function checkSingleQuestion(qId) {
+            const q = quizData.questions.find(item => item.id === qId);
+            const st = getQuestionState(qId);
+
+            if (q.type === 'essay') {
+                st.checked = !st.checked;
+                if (st.checked) playGentleClickSound('success');
+                renderQuestions();
+                return;
+            }
+
+            if (q.type === 'tf') {
+                const ans = st.answer || {};
+                if (Object.keys(ans).length < q.statements.length) {
+                    playGentleClickSound('error');
+                    showToast("Em hãy chọn đầy đủ Đúng (Đ) hoặc Sai (S) cho cả 4 ý a, b, c, d nhé!");
+                    return;
+                }
+                const isCorrect = q.statements.every(s => ans[s.id] === s.correct);
+                playGentleClickSound(isCorrect ? 'success' : 'error');
+            }
+
+            st.checked = true;
+            renderQuestions();
+        }
+
+        function resetSingleQuestion(qId) {
+            studentState[qId] = {
+                answer: null,
+                checked: false,
+                showHint: false,
+                showSample: false
+            };
+            renderQuestions();
+        }
+
+        function resetAllQuestions() {
+            studentState = {};
+            renderQuestions();
+            showToast("Đã làm mới toàn bộ bài ôn tập Tin học 6!");
+        }
+
+        function gradeAllQuestions() {
+            let objectiveTotal = 0;
+            let correctCount = 0;
+
+            quizData.questions.forEach(q => {
+                const st = getQuestionState(q.id);
+                st.checked = true;
+
+                if (q.type === 'mcq') {
+                    objectiveTotal++;
+                    if (st.answer === q.correct) correctCount++;
+                } else if (q.type === 'tf') {
+                    objectiveTotal++;
+                    const ans = st.answer || {};
+                    const allRight = q.statements.every(s => ans[s.id] === s.correct);
+                    if (allRight) correctCount++;
+                }
+            });
+
+            playGentleClickSound('finish');
+            renderQuestions();
+            showToast(`Đã chấm xong! Đúng trọn vẹn ${correctCount}/${objectiveTotal} câu trắc nghiệm.`);
+        }
+
+        /**
+         * ============================================================================
+         * 9. CHỨC NĂNG CHỈNH SỬA CÂU HỎI & ĐÁP ÁN DÀNH CHO GIÁO VIÊN (ADMIN)
+         * ============================================================================
+         */
+        function openEditModal(qId) {
+            if (!isAdmin) return;
+            editingQuestionId = qId;
+            const q = quizData.questions.find(item => item.id === qId);
+            if (!q) return;
+
+            const body = document.getElementById('editModalBody');
+            let html = `
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Chủ đề / Bài học</label>
+                    <input type="text" id="edit-topic" value="${q.topic.replace(/"/g, '&quot;')}"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Nội dung câu hỏi</label>
+                    <textarea id="edit-question" rows="3"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">${q.question}</textarea>
+                </div>
+            `;
+
+            if (q.type === 'mcq') {
+                html += `<div class="space-y-2"><label class="block text-xs font-bold uppercase text-slate-600">Các phương án lựa chọn & Chọn đáp án đúng</label>`;
+                q.options.forEach((opt, idx) => {
+                    html += `
+                        <div class="flex items-center gap-2">
+                            <input type="radio" name="edit-mcq-correct" value="${idx}" ${q.correct === idx ? 'checked' : ''} class="w-4 h-4 accent-cyan-600">
+                            <input type="text" id="edit-opt-${idx}" value="${opt.replace(/"/g, '&quot;')}" class="flex-grow px-3 py-1.5 rounded-lg border border-slate-300 text-sm">
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            } else if (q.type === 'tf') {
+                html += `<div class="space-y-2"><label class="block text-xs font-bold uppercase text-slate-600">Các nhận định Đúng / Sai</label>`;
+                q.statements.forEach((stmt, idx) => {
+                    html += `
+                        <div class="flex items-center gap-2">
+                            <select id="edit-tf-correct-${idx}" class="px-2 py-1.5 rounded-lg border border-slate-300 text-xs font-bold bg-slate-50">
+                                <option value="true" ${stmt.correct ? 'selected' : ''}>Đúng</option>
+                                <option value="false" ${!stmt.correct ? 'selected' : ''}>Sai</option>
+                            </select>
+                            <input type="text" id="edit-tf-text-${idx}" value="${stmt.text.replace(/"/g, '&quot;')}" class="flex-grow px-3 py-1.5 rounded-lg border border-slate-300 text-sm">
+                        </div>
+                    `;
+                });
+                html += `</div>`;
+            }
+
+            html += `
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Gợi ý tư duy cho học sinh</label>
+                    <textarea id="edit-hint" rows="2"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">${q.hint}</textarea>
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-slate-600 mb-1">${q.type === 'essay' ? 'Hướng dẫn trả lời & Đáp án chuẩn' : 'Giải thích chi tiết đáp án'}</label>
+                    <textarea id="edit-explanation" rows="4"
+                        class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">${q.type === 'essay' ? q.sampleAnswer : q.explanation}</textarea>
+                </div>
+            `;
+
+            body.innerHTML = html;
+            document.getElementById('editModal').classList.remove('hidden');
+            document.getElementById('editModal').classList.add('flex');
+        }
+
+        function closeEditModal() {
+            document.getElementById('editModal').classList.add('hidden');
+            document.getElementById('editModal').classList.remove('flex');
+            editingQuestionId = null;
+        }
+
+        function saveEditedQuestion() {
+            if (!isAdmin || !editingQuestionId) return;
+            const q = quizData.questions.find(item => item.id === editingQuestionId);
+            if (!q) return;
+
+            q.topic = document.getElementById('edit-topic').value.trim();
+            q.question = document.getElementById('edit-question').value.trim();
+            q.hint = document.getElementById('edit-hint').value.trim();
+
+            if (q.type === 'mcq') {
+                q.options = q.options.map((_, idx) => document.getElementById(`edit-opt-${idx}`).value.trim());
+                const selectedRadio = document.querySelector('input[name="edit-mcq-correct"]:checked');
+                if (selectedRadio) q.correct = parseInt(selectedRadio.value, 10);
+                q.explanation = document.getElementById('edit-explanation').value.trim();
+            } else if (q.type === 'tf') {
+                q.statements.forEach((stmt, idx) => {
+                    stmt.text = document.getElementById(`edit-tf-text-${idx}`).value.trim();
+                    stmt.correct = document.getElementById(`edit-tf-correct-${idx}`).value === 'true';
+                });
+                q.explanation = document.getElementById('edit-explanation').value.trim();
+            } else if (q.type === 'essay') {
+                q.sampleAnswer = document.getElementById('edit-explanation').value.trim();
+            }
+
+            saveQuizDataToStorage();
+            closeEditModal();
+            renderTopicPills();
+            renderQuestions();
+            playGentleClickSound('finish');
+            showToast("Đã cập nhật nội dung câu hỏi và đáp án thành công!");
+        }
+
+        /**
+         * ============================================================================
+         * 10. KHỞI TẠO ỨNG DỤNG KHI TẢI TRANG
+         * ============================================================================
+         */
+        window.onload = function () {
+            updateRoleUI();
+            renderTopicPills();
+            renderQuestions();
+        };
+    </script>
+</body>
+</html>
